@@ -244,6 +244,7 @@ input[type=range]{width:100%;accent-color:#e8590c;min-height:44px}
   <div class="res"><div>Stops completed<b id="rStops">0/8</b></div><div>Quiz, first tries<b id="rQuiz">0/10</b></div><div>Effort mark<b id="rEff">0/10</b></div></div>
   <p class="muted" id="rMissing"></p>
   <button class="go" id="copyRes">Copy my results</button>
+  <button class="go" id="sendRes" style="display:none">Send my results to Mr. Legall</button>
   <p class="muted" id="copyMsg">Paste your results into the Caribucate message to Mr. Legall, or into the form he shares in class.</p>
   <textarea id="resTxt" readonly aria-label="Your results"></textarea>
 </section>
@@ -363,6 +364,17 @@ $('#resTxt').value=`Level 2 HSB · Your lunch, from the sun to your muscles\nNam
 $('#copyRes').addEventListener('click',async()=>{results();if(!$('#nm').value||!$('#cl').value){$('#copyMsg').textContent='Type your name and class at the top first.';$('#nm').scrollIntoView({behavior:'smooth'});return}
 try{await navigator.clipboard.writeText($('#resTxt').value);$('#copyMsg').textContent='Copied. Paste it into your Caribucate message to Mr. Legall.'}catch(e){$('#resTxt').select();$('#copyMsg').textContent='Press and hold the box below, choose Select all, then Copy.'}});
 document.querySelectorAll('[data-done]').forEach(b=>{if(S.done[b.dataset.done])b.textContent='Done ✓'});
+
+/* ---- Google Form hookup: paste the line printed by the Apps Script here ---- */
+const FORM={"action":"https://docs.google.com/forms/d/e/1FAIpQLSeIkC3SwdDUf057ixvFPL5HnCqsbID-T_kt_i_vYPkiRx4aeA/formResponse","e":{"name":"entry.699466268","cls":"entry.955276724","page":"entry.612936392","stops":"entry.1194435635","quiz":"entry.2132431424","effort":"entry.1382282060","details":"entry.422865190"}};
+if(FORM.action){const b=$('#sendRes');b.style.display='';
+b.addEventListener('click',()=>{results();if(!$('#nm').value||!$('#cl').value){$('#copyMsg').textContent='Type your name and class at the top first.';$('#nm').scrollIntoView({behavior:'smooth'});return}
+const t=$('#resTxt').value;const val=k=>{const m=t.match(new RegExp(k+': (.*)'));return m?m[1]:''};
+const data={name:$('#nm').value,cls:$('#cl').value,page:t.split('\n')[0],stops:val('Stops completed'),quiz:val('Quiz first tries'),effort:val('Effort mark'),details:t};
+const f=document.createElement('form');f.method='POST';f.action=FORM.action;f.target='fbFrame';
+Object.keys(FORM.e).forEach(k=>{const i=document.createElement('input');i.type='hidden';i.name=FORM.e[k];i.value=data[k]||'';f.appendChild(i)});
+let fr=document.getElementById('fbFrame');if(!fr){fr=document.createElement('iframe');fr.name='fbFrame';fr.id='fbFrame';fr.style.display='none';document.body.appendChild(fr)}
+document.body.appendChild(f);f.submit();f.remove();b.textContent='Sent ✓ (you can send again after doing more)';$('#copyMsg').textContent='Sent to Mr. Legall. Well done.'})}
 temp();nav();results();
 }
 </script>
