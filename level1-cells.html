@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Cell Stays Alive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging teacher talking to Form 4 students in Trinidad.
+   IDEA: the cell is a Trinidad house: wall, gate, water tank, gas stove, folder of plans.
+   PICTURE: one big tappable cell that switches between plant and animal.
+   COLOUR and TYPE: leaf green, roof-tank teal, sun yellow accent; Baloo 2 headings, Nunito body.
+   LAYOUT: one calm column of numbered stops, sticky stop menu, picture first in every stop. */
+:root{color-scheme:light dark;--bg:light-dark(#f6faf3,#0f1a14);--card:light-dark(#ffffff,#16251c);--ink:light-dark(#17301f,#e6f2e8);--soft:light-dark(#4d6b57,#a9c4b1);--leaf:#2f9e44;--leafd:light-dark(#1f7a33,#5cc977);--teal:#1fa3a0;--sun:#f6b821;--line:light-dark(#d5e6d8,#2a4233);--bad:light-dark(#c0392b,#ff7a6b);--good:light-dark(#1f7a33,#6fdc8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);margin:22px 0;scroll-margin-top:70px}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}.fb.ok{display:block;background:light-dark(#e5f6e8,#1c3a26);color:var(--good)}.fb.no{display:block;background:light-dark(#fdecea,#3a1f1c);color:var(--bad)}
+.muted{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--leaf);color:#fff;padding:clamp(28px,5vw,56px) 0 34px}
+.hero p{max-width:60ch;margin:0 0 16px;font-size:18px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:560px}
+.who label{font-size:14px;font-weight:700}.who input,.who select{width:100%;min-height:46px;border-radius:12px;border:0;padding:8px 12px;margin-top:4px}
+@media(max-width:600px){.who{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap">
+  <h1>How a cell stays alive</h1>
+  <p>Level 1 HSB · Cells, the characteristics of living things, and food chains. This page teaches you first and asks questions as you go. Take your time with it.</p>
+  <div class="who">
+    <label>Your full name<input id="nm" autocomplete="name" placeholder="e.g. Keisha Ramdass"></label>
+    <label>Your class<select id="cl"><option value="">Choose…</option><option>4Ania</option><option>4Barnabus</option><option>4Caleb</option></select></label>
+  </div>
+</div></header>
+
+<style>
+.stops{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.stops .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+.stops a{flex:none;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;background:var(--card)}
+.stops a.done{border-color:var(--leaf);color:var(--leafd)}.stops a.done::after{content:" ✓"}
+.late{background:light-dark(#fff6dc,#33290f);border:1px solid var(--sun);border-radius:14px;padding:10px 14px;font-size:15px;margin-top:14px}
+</style>
+<nav class="stops" aria-label="Sections"><div class="wrap" id="stops"></div></nav>
+
+<main class="wrap">
+<p class="late">Joined late? Tap any stop above to jump in where the class is. The stops you have not finished stay without a tick, so you can come back to them later.</p>
+
+<section class="card" id="s1" data-name="From Mr. Legall">
+  <h2>A word from Mr. Legall</h2>
+  <p>I taught science for more than thirteen years, and the cell is still the idea that amazes me most. Everything you did this morning, from waking up to breathing to reading this sentence, happened because billions of tiny cells were doing their jobs. You cannot see them, but they are working for you every second.</p>
+  <p>I want you to leave this page knowing more than the names of the cell parts. I want you to see <strong>why</strong> each part is there.</p>
+  <button class="go" data-done="s1">I have read this</button>
+</section>
+
+<section class="card" id="s2" data-name="Why link topics?">
+  <h2>Why this page links two topics</h2>
+  <p>Last time you learned the seven characteristics of living things. Today you learn the parts of a cell, and then how living things feed each other in food chains and webs. Most people learn these as two separate lists. We are going to <strong>join them together</strong>, because every characteristic of life actually happens inside a cell part.</p>
+  <ul>
+    <li><strong>Linked facts are easier to remember.</strong> If you forget the word "mitochondria", you can still work it out: the cell needs energy, so which part releases it?</li>
+    <li><strong>You learn one frame, not two lists.</strong> Each cell part hangs on a characteristic you already know.</li>
+    <li><strong>You learn why, not just what.</strong> When you know the reason a part is there, you can answer a question you have never seen before.</li>
+    <li><strong>CSEC questions join topics.</strong> A Paper 2 question can ask about cells and life processes in the same breath. Students who learned the links can follow the chain.</li>
+  </ul>
+  <button class="go" data-done="s2">Got it</button>
+</section>
+
+<style>
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.ch{text-align:left;min-height:96px;border-radius:16px;padding:12px;border:2px solid var(--line)}
+.ch b{display:block;font-family:"Baloo 2";font-size:20px;color:var(--leafd)}
+.ch span{display:none;font-size:15px}.ch.open span{display:block}.ch.open{border-color:var(--leaf)}
+.opts{display:grid;gap:8px;margin-top:10px}.opts button{text-align:left}
+.opts button.right{border-color:var(--leaf);background:light-dark(#e5f6e8,#1c3a26)}.opts button.wrong{border-color:var(--bad)}
+</style>
+<section class="card" id="s3" data-name="7 characteristics">
+  <h2>Quick reminder: the seven characteristics</h2>
+  <p>Tap each card to see what it means and an example from home. The first letters spell <strong>MRS GREN</strong>.</p>
+  <div class="chars" id="chars"></div>
+  <p class="muted" id="charsLeft"></p>
+  <div id="q3"></div>
+</section>
+
+<style>
+.cellbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.cellbox{grid-template-columns:1fr}}
+.cellsvg{width:100%;height:auto;display:block}
+.part{cursor:pointer;transition:opacity .25s}.part:hover,.part:focus{filter:brightness(1.12);outline:none}
+.part.seen{stroke-dasharray:none}
+.hide{opacity:0;pointer-events:none}
+.info{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px;min-height:220px}
+.info h3{color:var(--leafd)}.tag{display:inline-block;background:var(--sun);color:#2b2000;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin:4px 0}
+.toggle{display:flex;gap:8px;margin:0 0 12px}.toggle button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+</style>
+<section class="card" id="s4" data-name="Inside the cell">
+  <h2>Inside the cell: a house in Trinidad</h2>
+  <p>Think of a cell as a house. Each part has a job, just like each part of a house. <strong>Tap every part of the cell</strong> to find out its job and which characteristic of life it helps with.</p>
+  <div class="toggle"><button id="vPlant" aria-pressed="true">Plant cell</button><button id="vAnimal" aria-pressed="false">Animal cell</button></div>
+  <div class="cellbox">
+    <svg class="cellsvg" viewBox="0 0 420 420" role="img" aria-label="A cell. Tap a part to learn about it.">
+      <rect id="pWall" class="part" data-p="wall" tabindex="0" x="10" y="10" width="400" height="400" rx="26" fill="#3fae54"/>
+      <rect id="pMem" class="part" data-p="mem" tabindex="0" x="30" y="30" width="360" height="360" rx="18" fill="#1e2a5a"/>
+      <rect id="pCyto" class="part" data-p="cyto" tabindex="0" x="42" y="42" width="336" height="336" rx="12" fill="#f7f8ef"/>
+      <rect id="pVac" class="part" data-p="vac" tabindex="0" x="160" y="110" width="150" height="230" rx="70" fill="#2fb3a6"/>
+      <g id="pNuc" class="part" data-p="nuc" tabindex="0"><circle cx="100" cy="100" r="45" fill="#cfe3f6" stroke="#2c6fc0" stroke-width="4"/><circle cx="100" cy="100" r="16" fill="#2c6fc0"/></g>
+      <g class="part chl" data-p="chl" tabindex="0"><ellipse cx="85" cy="230" rx="22" ry="36" fill="#6cc160" stroke="#1f7a33" stroke-width="3"/><ellipse cx="345" cy="110" rx="22" ry="36" fill="#6cc160" stroke="#1f7a33" stroke-width="3"/><ellipse cx="345" cy="250" rx="22" ry="36" fill="#6cc160" stroke="#1f7a33" stroke-width="3"/><ellipse cx="230" cy="70" rx="36" ry="18" fill="#6cc160" stroke="#1f7a33" stroke-width="3"/></g>
+      <g class="part" data-p="mit" tabindex="0"><ellipse cx="90" cy="335" rx="34" ry="20" fill="#3d5596" stroke="#1e2a5a" stroke-width="3"/><polyline points="66,335 74,325 82,345 90,325 98,345 106,325 114,335" fill="none" stroke="#c9d6f5" stroke-width="3"/><ellipse cx="335" cy="345" rx="30" ry="18" fill="#3d5596" stroke="#1e2a5a" stroke-width="3"/><polyline points="314,345 321,336 328,354 335,336 342,354 349,336 356,345" fill="none" stroke="#c9d6f5" stroke-width="3"/></g>
+    </svg>
+    <div class="info" id="info" aria-live="polite"><h3>Tap a part of the cell</h3><p>Start with the thick green outside, then work your way in. You have seen <b id="seenN">0</b> of 7 parts.</p></div>
+  </div>
+</section>
+
+<style>
+.link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.link select{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.link .r{grid-column:1/-1;font-size:15px}
+@media(max-width:600px){.link{grid-template-columns:1fr}}
+</style>
+<section class="card" id="s5" data-name="Link them">
+  <h2>Link each part to a characteristic</h2>
+  <p>This is the big idea of today. For each cell part, choose the characteristic of life it carries out. Then press Check.</p>
+  <div id="links"></div>
+  <button class="go" id="chkLinks" style="margin-top:12px">Check my links</button>
+  <div class="fb" id="fbLinks"></div>
+</section>
+
+<style>
+.sort{display:grid;gap:8px}.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.srow b{flex:1 1 160px}.srow.ok{border-color:var(--leaf)}.srow.no{border-color:var(--bad)}
+.srow button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+</style>
+<section class="card" id="s6" data-name="Plant or animal?">
+  <h2>Plant only, or both?</h2>
+  <p>Go back to the picture and switch between Plant cell and Animal cell if you need to. Then sort each part.</p>
+  <div class="sort" id="sort"></div>
+  <button class="go" id="chkSort" style="margin-top:12px">Check my sorting</button>
+  <div class="fb" id="fbSort"></div>
+</section>
+
+<style>
+.tiles{display:grid;gap:8px;margin:10px 0}.tile{text-align:left}
+.built{min-height:60px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
+.built div{background:light-dark(#e6f4f3,#173634);border-radius:10px;padding:8px 12px}
+.model{display:none;margin-top:10px;background:var(--bg);border-left:5px solid var(--sun);padding:10px 14px;border-radius:8px}
+</style>
+<section class="card" id="s7" data-name="Build the explanation">
+  <h2>Build the explanation</h2>
+  <p><strong>Question:</strong> A leaf cell has chloroplasts <em>and</em> mitochondria. Why does it need both?</p>
+  <p class="muted">Tap the sentences in the order that builds the best explanation.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="built" id="built" aria-live="polite"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="go" id="chkOrder">Check my explanation</button><button id="resetOrder">Start again</button></div>
+  <div class="fb" id="fbOrder"></div>
+  <div class="model" id="model"><strong>Read the model answer once more:</strong> Chloroplasts trap light and use it to make glucose by photosynthesis, which is how the plant carries out nutrition. Mitochondria then break that glucose down in respiration to release energy. The cell uses that energy to grow and stay alive. So one part makes the food and the other part gets the energy out of it.</div>
+</section>
+
+<style>
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+.org{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;min-width:110px}
+.org b{display:block;font-family:"Baloo 2";font-size:19px}.org small{color:var(--soft)}
+.arr{font-size:26px;color:var(--teal);font-weight:800}
+.prod{border-color:var(--leaf)}.herb{border-color:var(--sun)}.carn{border-color:#e8590c}
+.keybox{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.keybox div{background:var(--bg);border-radius:14px;padding:10px 14px;font-size:15px}
+.linkback{background:light-dark(#e6f4f3,#173634);border-left:5px solid var(--teal);border-radius:10px;padding:12px 16px;margin:14px 0}
+.roles .link select{max-width:100%}
+.web{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:700px){.web{grid-template-columns:1fr}}
+.websvg{width:100%;height:auto;display:block;background:var(--bg);border-radius:16px}
+.node{cursor:pointer}.node rect{stroke-width:3}.node text{font:800 20px Nunito,sans-serif;fill:#17301f;pointer-events:none}
+.edge{stroke:#9bb3a2;stroke-width:2.5;fill:none;transition:stroke .2s,opacity .2s}
+.edge.in{stroke:var(--leaf);stroke-width:4}.edge.out{stroke:#e8590c;stroke-width:4}.edge.dim{opacity:.18}
+</style>
+<section class="card" id="sF1" data-name="Food chains">
+  <h2>Food chains: who eats whom</h2>
+  <p>Every living thing needs <strong>nutrition</strong>. A <strong>food chain</strong> shows how food, and the energy in it, passes from one living thing to the next. Here is one you could find in a field in Trinidad:</p>
+  <div class="chain" aria-label="Grass, then grasshopper, then zandoli, then hawk">
+    <div class="org prod"><b>Grass</b><small>makes its own food</small></div><span class="arr" aria-hidden="true">→</span>
+    <div class="org herb"><b>Grasshopper</b><small>eats the grass</small></div><span class="arr" aria-hidden="true">→</span>
+    <div class="org carn"><b>Zandoli</b><small>eats the grasshopper</small></div><span class="arr" aria-hidden="true">→</span>
+    <div class="org carn"><b>Hawk</b><small>eats the zandoli</small></div>
+  </div>
+  <p><strong>Read the arrow as "is eaten by".</strong> Grass is eaten by the grasshopper. The arrow points the way the food and energy travel, from the one being eaten to the one doing the eating. A common mistake is to draw the arrow the other way round.</p>
+  <h3>The words you need</h3>
+  <div class="keybox">
+    <div><strong>Producer</strong>: a green plant that makes its own food by photosynthesis. Every food chain starts with one.</div>
+    <div><strong>Consumer</strong>: an animal that gets its food by eating other living things.</div>
+    <div><strong>Primary consumer</strong>: eats the producer. It is a <em>herbivore</em> (plant eater), like the grasshopper.</div>
+    <div><strong>Secondary consumer</strong>: eats the primary consumer. It is a <em>carnivore</em> (meat eater), like the zandoli.</div>
+    <div><strong>Tertiary consumer</strong>: eats the secondary consumer, like the hawk.</div>
+    <div><strong>Omnivore</strong>: eats both plants and animals, like you when you eat rice and chicken.</div>
+  </div>
+  <div class="linkback"><strong>Link back to the cell.</strong> The producer can start the chain only because its cells have <strong>chloroplasts</strong>, which make food (nutrition). Every animal in the chain then uses most of the food it eats in <strong>respiration</strong>, in its mitochondria, to stay alive and move. That energy is used up and lost as heat, so only a small part, about one tenth, passes on to the next animal. This is why food chains rarely have more than four or five links: there is not enough energy left at the top.</div>
+  <h3>Your turn: label the chain</h3>
+  <div class="roles" id="roles"></div>
+  <button class="go" id="chkRoles" style="margin-top:12px">Check my labels</button>
+  <div class="fb" id="fbRoles"></div>
+  <div id="qF1"></div>
+</section>
+
+<section class="card" id="sF2" data-name="Food webs">
+  <h2>Food webs: many chains joined together</h2>
+  <p>In real life, most animals eat more than one kind of food, and most are eaten by more than one animal. When we join many food chains together, we get a <strong>food web</strong>. <strong>Tap any living thing</strong> in the web. Green arrows show what it eats. Orange arrows show what eats it.</p>
+  <div class="web">
+    <svg class="websvg" id="websvg" viewBox="0 0 600 430" role="img" aria-label="A food web from a Trinidad field and forest edge"></svg>
+    <div class="info" id="webinfo" aria-live="polite"><h3>Tap a living thing</h3><p>Start with the grass at the bottom. Producers are at the bottom of the web and the top consumers are at the top. You have tapped <b id="webN">0</b> of 9.</p></div>
+  </div>
+  <div class="linkback"><strong>Why webs matter.</strong> If one living thing in a web disappears, the others are affected. The animals that ate it lose some of their food. The things it used to eat may increase, because they are no longer being eaten.</div>
+  <div id="qF2a"></div>
+  <div id="qF2b"></div>
+</section>
+
+<section class="card" id="s8" data-name="Quiz">
+  <h2>Check yourself: 10 questions</h2>
+  <p>Each question tells you straight away if you are right, and why. Your first choice is the one that counts.</p>
+  <div id="quiz"></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.res div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}.res b{display:block;font-family:"Baloo 2";font-size:clamp(28px,6vw,40px);color:var(--leafd)}
+@media(max-width:600px){.res{grid-template-columns:1fr}}
+textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace}
+</style>
+<section class="card" id="s9" data-name="My results">
+  <h2>My results</h2>
+  <p>Your effort mark counts what you completed more than how many quiz answers you got right first time.</p>
+  <div class="res"><div>Stops completed<b id="rStops">0/9</b></div><div>Quiz, first tries<b id="rQuiz">0/10</b></div><div>Effort mark<b id="rEff">0/10</b></div></div>
+  <p class="muted" id="rMissing"></p>
+  <button class="go" id="copyRes">Copy my results</button>
+  <p class="muted" id="copyMsg">Paste your results into the Caribucate message to Mr. Legall, or into the form he shares in class.</p>
+  <textarea id="resTxt" readonly aria-label="Your results"></textarea>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={done:{},seen:{},quiz:{},links:null,sort:null,order:null};
+try{const v=JSON.parse(localStorage.getItem('l1cells')||'null');if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('l1cells',JSON.stringify(S))}catch(e){};results()};
+try{$('#nm').value=localStorage.getItem('l1nm')||'';$('#cl').value=localStorage.getItem('l1cl')||''}catch(e){}
+$('#nm').addEventListener('input',e=>{try{localStorage.setItem('l1nm',e.target.value)}catch(_){};results()});
+$('#cl').addEventListener('change',e=>{try{localStorage.setItem('l1cl',e.target.value)}catch(_){};results()});
+
+const SECS=['s1','s2','s3','s4','s5','s6','s7','sF1','sF2','s8','s9'];const CORE=['s1','s2','s3','s4','s5','s6','s7','sF1','sF2'];
+const done=id=>{S.done[id]=1;save();nav()};
+function nav(){$('#stops').innerHTML=SECS.map((id,i)=>`<a href="#${id}" class="${S.done[id]?'done':''}">${i+1}. ${esc(document.getElementById(id).dataset.name)}</a>`).join('')}
+document.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click',()=>{done(b.dataset.done);b.textContent='Done ✓'}));
+
+// one-question helper
+function oneQ(el,q,key,onAnswer){
+  el.innerHTML=`<p style="margin-top:16px"><strong>${esc(q.q)}</strong></p><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),bs=el.querySelectorAll('.opts button');
+  const show=(i,first)=>{bs.forEach(b=>b.classList.remove('wrong'));const ok=i===q.a;bs[i].classList.add(ok?'right':'wrong');if(ok)bs[q.a].classList.add('right');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'Yes! ':'Not quite. Try another option. ')+(ok?q.e:'')};
+  bs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(S.quiz[key]===undefined){S.quiz[key]=i===q.a?1:0;save()}show(i);if(i===q.a&&onAnswer)onAnswer()}));
+}
+
+// s3 characteristics
+const CH=[['Movement','Any change of position of the organism or a part of it.','A crapaud hopping across the yard, or a hibiscus flower opening in the morning.'],['Respiration','Chemical reactions in cells that break down food to release energy.','Your muscle cells releasing energy when you run for the maxi.'],['Sensitivity','Detecting a change in the surroundings and responding to it.','Pulling your hand back from a hot pot of pelau.'],['Growth','A permanent increase in size and mass.','A pawpaw seedling becoming a tree taller than the house.'],['Reproduction','Making more organisms of the same kind.','A banana plant sending up new suckers around its base.'],['Excretion','Removing waste made by the body\'s own reactions.','Getting rid of urea in urine and carbon dioxide when you breathe out.'],['Nutrition','Taking in or making food for energy, growth and repair.','A mango tree making sugar in its leaves, or you eating doubles.']];
+S.chars=S.chars||{};
+function chars(){$('#chars').innerHTML=CH.map((c,i)=>`<button class="ch ${S.chars[i]?'open':''}" data-i="${i}"><b>${c[0]}</b><span>${esc(c[1])}<br><em>${esc(c[2])}</em></span></button>`).join('');const left=7-Object.keys(S.chars).length;$('#charsLeft').textContent=left?`${left} card${left>1?'s':''} still to open.`:'All seven opened. Now try the question below.'}
+$('#chars').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;S.chars[b.dataset.i]=1;save();chars()});
+chars();
+oneQ($('#q3'),{q:'Your skin starts to sweat on a hot afternoon in Arima. Sweat carries out some urea. Which characteristic is this?',o:['Nutrition','Excretion','Growth','Movement'],a:1,e:'Urea is a waste made by your own cells, so removing it is excretion.'},'q3',()=>done('s3'));
+
+// s4 cell
+const P={wall:['Cell wall','A strong layer made of cellulose around the outside of a plant cell. It holds the shape firm and stops the cell from bursting.','The outer concrete wall of the house.','Helps with: support for growth','plant'],
+mem:['Cell membrane','A thin layer that controls what enters and leaves the cell. Food and oxygen come in; waste like carbon dioxide goes out.','The gate of the yard. It decides who comes in and who goes out.','Helps with: nutrition and excretion','both'],
+cyto:['Cytoplasm','The jelly that fills the cell. Most of the cell\'s chemical reactions happen here.','The rooms of the house, where the daily work goes on.','Helps with: all the reactions of life','both'],
+vac:['Vacuole','A large space full of cell sap, which is mostly water. When full, it presses outwards and keeps the cell firm. Plants wilt when their vacuoles lose water.','The black water tank on the roof.','Helps with: support and storing water','plant'],
+nuc:['Nucleus','Holds the genetic information (the instructions) and controls everything the cell does, including when it divides.','The folder with the house plans and the house rules.','Helps with: reproduction and growth','both'],
+chl:['Chloroplast','Contains green chlorophyll, which traps light. The chloroplast uses that light to make glucose by photosynthesis.','The solar panels on the roof.','Helps with: nutrition','plant'],
+mit:['Mitochondrion (plural: mitochondria)','Breaks down glucose to release energy. This is respiration. Cells that work hard, like muscle cells, have many mitochondria.','The gas stove in the kitchen. It releases the energy the house runs on.','Helps with: respiration','both']};
+let view='plant';
+function cellView(){const a=view==='animal';['#pWall'].forEach(s=>$(s).classList.toggle('hide',a));document.querySelectorAll('.chl').forEach(g=>g.classList.toggle('hide',a));
+$('#pVac').setAttribute('width',a?50:150);$('#pVac').setAttribute('height',a?50:230);$('#pVac').setAttribute('x',a?210:160);$('#pVac').setAttribute('y',a?180:110);$('#pVac').setAttribute('rx',a?25:70);
+$('#pMem').setAttribute('rx',a?150:18);$('#pCyto').setAttribute('rx',a?145:14);$('#vPlant').setAttribute('aria-pressed',!a);$('#vAnimal').setAttribute('aria-pressed',a)}
+$('#vPlant').addEventListener('click',()=>{view='plant';cellView()});
+$('#vAnimal').addEventListener('click',()=>{view='animal';cellView();$('#info').innerHTML='<h3>Animal cell</h3><p>The cell wall and chloroplasts have gone, and the vacuole is now tiny. An animal cell keeps its nucleus, cell membrane, cytoplasm and mitochondria. Without a wall, its shape can change.</p>'});
+function showPart(k){const p=P[k];S.seen[k]=1;save();const n=Object.keys(S.seen).length;
+$('#info').innerHTML=`<h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p><strong>In the house:</strong> ${esc(p[2])}</p><span class="tag">${esc(p[3])}</span><p class="muted">Found in: ${p[4]==='plant'?'plant cells only':'plant and animal cells'}. You have seen ${n} of 7 parts.</p>`;
+if(n>=7)done('s4')}
+document.querySelectorAll('.part').forEach(el=>{const go=e=>{e.stopPropagation();showPart(el.dataset.p)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})});
+
+// s5 links
+const L=[['Mitochondrion','Respiration','It breaks down glucose to release energy.'],['Chloroplast','Nutrition','It makes the plant\'s food by photosynthesis.'],['Cell membrane','Excretion','It lets waste such as carbon dioxide leave the cell.'],['Nucleus','Reproduction','It holds the instructions copied when a cell divides to make new cells.']];
+const CHN=CH.map(c=>c[0]);
+$('#links').innerHTML=L.map((l,i)=>`<div class="link"><b>${l[0]}</b><select data-i="${i}" aria-label="Characteristic for ${l[0]}"><option value="">Choose…</option>${CHN.map(c=>`<option>${c}</option>`).join('')}</select><div class="r" id="lr${i}"></div></div>`).join('');
+$('#chkLinks').addEventListener('click',()=>{let n=0,blank=0;document.querySelectorAll('#links select').forEach(s=>{const i=+s.dataset.i,ok=s.value===L[i][1];if(!s.value)blank++;if(ok)n++;$('#lr'+i).innerHTML=s.value?(ok?`<span style="color:var(--good)">✓ ${esc(L[i][2])}</span>`:`<span style="color:var(--bad)">✗ Think again: what does the ${esc(L[i][0].toLowerCase())} do?</span>`):''});
+const fb=$('#fbLinks');if(blank){fb.className='fb no';fb.textContent='Choose a characteristic for every part first.';return}
+if(S.links===null){S.links=n}fb.className='fb '+(n===4?'ok':'no');fb.textContent=n===4?'All four linked. This is exactly the kind of thinking CSEC rewards.':`${n} of 4 correct. Fix the ones marked ✗ and check again.`;if(n===4)done('s5');save()});
+
+// s6 sort
+const SO=[['Cell wall','plant'],['Chloroplast','plant'],['Large permanent vacuole','plant'],['Nucleus','both'],['Cell membrane','both'],['Cytoplasm','both'],['Mitochondria','both']];
+const pick={};
+$('#sort').innerHTML=SO.map((s,i)=>`<div class="srow" id="sr${i}"><b>${s[0]}</b><span><button data-i="${i}" data-v="plant" aria-pressed="false">Plant only</button> <button data-i="${i}" data-v="both" aria-pressed="false">Both</button></span></div>`).join('');
+$('#sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.i]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#chkSort').addEventListener('click',()=>{if(Object.keys(pick).length<SO.length){$('#fbSort').className='fb no';$('#fbSort').textContent='Sort every part first.';return}
+let n=0;SO.forEach((s,i)=>{const ok=pick[i]===s[1];if(ok)n++;$('#sr'+i).className='srow '+(ok?'ok':'no')});if(S.sort===null)S.sort=n;
+$('#fbSort').className='fb '+(n===7?'ok':'no');$('#fbSort').textContent=n===7?'All correct. Only plant cells have a cell wall, chloroplasts and a large permanent vacuole. Both kinds of cell have the other four.':`${n} of 7 correct. The red ones are in the wrong group. Try them again.`;if(n===7)done('s6');save()});
+
+// s7 order
+const T=['Chloroplasts trap light energy.','They use it to make glucose by photosynthesis, which is the plant\'s nutrition.','Mitochondria break down that glucose in respiration.','This releases the energy the cell needs to grow and stay alive.'];
+let order=[];const mix=[2,0,3,1];
+function tiles(){$('#tiles').innerHTML=mix.filter(i=>!order.includes(i)).map(i=>`<button class="tile" data-i="${i}">${esc(T[i])}</button>`).join('');$('#built').innerHTML=order.length?order.map(i=>`<div>${esc(T[i])}</div>`).join(''):'<span class="muted">Your explanation builds here.</span>'}
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;order.push(+b.dataset.i);tiles()});
+$('#resetOrder').addEventListener('click',()=>{order=[];tiles();$('#fbOrder').className='fb'});
+$('#chkOrder').addEventListener('click',()=>{const fb=$('#fbOrder');if(order.length<4){fb.className='fb no';fb.textContent='Use all four sentences first.';return}
+const n=order.filter((v,i)=>v===i).length;if(S.order===null)S.order=n;fb.className='fb '+(n===4?'ok':'no');fb.textContent=n===4?'Well built. Food is made first, then the energy is released from it.':`${n} of 4 sentences are in the right place. Hint: the food must be made before energy can be released from it. Press Start again.`;
+if(n===4){$('#model').style.display='block';done('s7')}save()});
+tiles();
+
+// food chain roles
+const R=[['Grass','Producer'],['Grasshopper','Primary consumer'],['Zandoli','Secondary consumer'],['Hawk','Tertiary consumer']];
+const RN=['Producer','Primary consumer','Secondary consumer','Tertiary consumer'];
+$('#roles').innerHTML=R.map((r,i)=>`<div class="link"><b>${r[0]}</b><select data-i="${i}" aria-label="Role of ${r[0]}"><option value="">Choose…</option>${RN.map(x=>`<option>${x}</option>`).join('')}</select><div class="r" id="rr${i}"></div></div>`).join('');
+let rolesOk=false;
+$('#chkRoles').addEventListener('click',()=>{let n=0,blank=0;document.querySelectorAll('#roles select').forEach(s=>{const i=+s.dataset.i,ok=s.value===R[i][1];if(!s.value)blank++;if(ok)n++;$('#rr'+i).innerHTML=s.value?(ok?'<span style="color:var(--good)">✓</span>':'<span style="color:var(--bad)">✗ Count the steps from the grass.</span>'):''});
+const fb=$('#fbRoles');if(blank){fb.className='fb no';fb.textContent='Choose a label for every living thing first.';return}
+if(S.roles===undefined)S.roles=n;fb.className='fb '+(n===4?'ok':'no');fb.textContent=n===4?'All correct. The producer is always first, then the consumers in order.':`${n} of 4 correct. The producer comes first, and each consumer is one step further along the chain.`;rolesOk=n===4;save();chkF1()});
+let f1q=false;
+oneQ($('#qF1'),{q:'In the chain Grass → Grasshopper → Zandoli → Hawk, what does each arrow mean?',o:['"eats"','"is eaten by", showing the way food and energy travel','"is bigger than"','"lives next to"'],a:1,e:'The grasshopper eats the grass, so grass → grasshopper means grass is eaten by the grasshopper. Energy moves along the arrow.'},'f1',()=>{f1q=true;chkF1()});
+function chkF1(){if((rolesOk||S.roles===4)&&(f1q||S.quiz.f1!==undefined))done('sF1')}
+
+// food web
+const N={grass:['Grass',160,400,'prod'],mango:['Mango tree',440,400,'prod'],hop:['Grasshopper',80,295,'herb'],cat:['Caterpillar',300,295,'herb'],agouti:['Agouti',520,295,'herb'],zan:['Zandoli',90,195,'carn'],kes:['Keskidee',300,150,'carn'],snake:['Snake',520,200,'carn'],hawk:['Hawk',330,45,'carn']};
+const E=[['grass','hop'],['grass','agouti'],['mango','cat'],['mango','agouti'],['hop','zan'],['hop','kes'],['cat','kes'],['zan','snake'],['kes','snake'],['agouti','snake'],['kes','hawk'],['snake','hawk'],['zan','hawk']];
+const ROLE={grass:'a producer. It makes its own food by photosynthesis in its chloroplasts.',mango:'a producer. Its leaves make food by photosynthesis.',hop:'a primary consumer (herbivore).',cat:'a primary consumer (herbivore).',agouti:'a primary consumer (herbivore). It eats fallen fruit and seeds.',zan:'a secondary consumer (carnivore).',kes:'a secondary consumer. It eats insects.',snake:'a secondary consumer when it eats the agouti, and a tertiary consumer when it eats the zandoli or keskidee. One animal can sit at more than one level.',hawk:'the top consumer in this web. Nothing here eats it.'};
+const COL={prod:['#d6f2d9','#2f9e44'],herb:['#fff1c7','#e0a400'],carn:['#ffe0cc','#e8590c']};
+function webDraw(sel){const W=138,H=46;let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#7c968a"/></marker></defs>';
+E.forEach(([a,b])=>{const A=N[a],B=N[b];const dx=B[1]-A[1],dy=B[2]-A[2];const t=Math.min((W/2+3)/Math.abs(dx||1e-6),(H/2+3)/Math.abs(dy||1e-6));const sx=A[1]+dx*t,sy=A[2]+dy*t,ex=B[1]-dx*t,ey=B[2]-dy*t;let c='edge';if(sel){c+=b===sel?' in':a===sel?' out':' dim'}s+=`<line class="${c}" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" marker-end="url(#ah)"/>`});
+Object.entries(N).forEach(([k,n])=>{const c=COL[n[3]];s+=`<g class="node" data-k="${k}" tabindex="0" role="button" aria-label="${n[0]}"><rect x="${n[1]-W/2}" y="${n[2]-H/2}" width="${W}" height="${H}" rx="23" fill="${c[0]}" stroke="${k===sel?'#17301f':c[1]}"/><text x="${n[1]}" y="${n[2]+7}" text-anchor="middle">${n[0]}</text></g>`});
+$('#websvg').innerHTML=s}
+S.web=S.web||{};
+function webPick(k){S.web[k]=1;save();webDraw(k);const eats=E.filter(e=>e[1]===k).map(e=>N[e[0]][0]),by=E.filter(e=>e[0]===k).map(e=>N[e[1]][0]);const n=Object.keys(S.web).length;
+$('#webinfo').innerHTML=`<h3>${N[k][0]}</h3><p>This is ${esc(ROLE[k])}</p><p><strong style="color:var(--leafd)">Eats:</strong> ${eats.length?eats.join(', '):'nothing; it makes its own food'}</p><p><strong style="color:#e8590c">Is eaten by:</strong> ${by.length?by.join(', '):'nothing in this web'}</p><p class="muted">You have tapped ${n} of 9.</p>`;chkF2()}
+$('#websvg').addEventListener('click',e=>{const g=e.target.closest('.node');if(g)webPick(g.dataset.k)});
+$('#websvg').addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();webPick(g.dataset.k)}});
+webDraw(null);
+oneQ($('#qF2a'),{q:'Which of these is a correct food chain taken from the web?',o:['Grass → Grasshopper → Zandoli → Snake','Snake → Zandoli → Grasshopper → Grass','Mango tree → Grasshopper → Hawk','Grass → Agouti → Keskidee'],a:0,e:'It starts with a producer, every arrow means "is eaten by", and each step is in the web.'},'f2a',chkF2);
+oneQ($('#qF2b'),{q:'A disease kills all the grasshoppers. What will most likely happen to the zandoli?',o:['There will be more zandoli','There will be fewer zandoli, because grasshoppers were their only food in this web','Nothing will change','The zandoli will start making their own food'],a:1,e:'In this web the zandoli eat only grasshoppers, so they lose their food. The grass may grow more, because nothing is eating it as much.'},'f2b',chkF2);
+function chkF2(){if(Object.keys(S.web).length>=5&&S.quiz.f2a!==undefined&&S.quiz.f2b!==undefined)done('sF2')}
+
+// s8 quiz
+const Q=[{q:'A root cell has no chloroplasts. What can it NOT do by itself?',o:['Release energy from glucose','Make its own food by photosynthesis','Take in water','Divide to make new cells'],a:1,e:'Without chloroplasts there is no photosynthesis. Root cells get their sugar sent down from the leaves.'},
+{q:'A muscle cell needs a lot of energy. Which part would you expect to find in large numbers?',o:['Chloroplasts','Vacuoles','Mitochondria','Cell walls'],a:2,e:'Mitochondria release energy in respiration, so busy cells have many of them.'},
+{q:'A potted plant in the gallery was not watered for a week and it wilted. Which part lost water?',o:['The vacuole','The nucleus','The mitochondria','The cell wall'],a:0,e:'The vacuole is the water tank. When it empties, the cells go soft and the plant droops.'},
+{q:'Which part holds the instructions that are copied when a cell divides?',o:['Cytoplasm','Nucleus','Cell membrane','Chloroplast'],a:1,e:'The nucleus holds the genetic information, so it controls reproduction and growth.'},
+{q:'How does the cell membrane help with excretion?',o:['It makes waste','It lets waste such as carbon dioxide leave the cell','It stores waste in the vacuole','It turns waste into food'],a:1,e:'The membrane is the gate: useful things in, waste out.'},
+{q:'Why is the cell called the basic unit of life?',o:['Because it is very small','Because only animals have cells','Because the characteristics of life are carried out by cells','Because cells cannot be seen'],a:2,e:'Every characteristic of life happens in cells, which is why we linked them today.'},
+{q:'An animal cell has no cell wall. What does this mean for its shape?',o:['It has no shape at all','Its shape can change because it has only a flexible membrane','It is always square','It bursts easily in water and cannot live'],a:1,e:'Without a wall, the flexible membrane lets an animal cell change shape.'},
+{q:'Which pair of parts is found in BOTH plant and animal cells?',o:['Cell wall and chloroplast','Chloroplast and nucleus','Nucleus and mitochondria','Cell wall and large vacuole'],a:2,e:'Both kinds of cell need instructions (nucleus) and energy (mitochondria).'},
+{q:'In a food chain, which living things make their own food?',o:['Herbivores','Carnivores','Producers','Omnivores'],a:2,e:'Producers are green plants. Their chloroplasts make food by photosynthesis, so every chain starts with them.'},
+{q:'Why do food chains rarely have more than four or five links?',o:['Animals at the top are too big to catch','Energy is used up in respiration and lost as heat at each link, so little is left at the top','Plants stop growing','There are not enough names for more consumers'],a:1,e:'Each animal uses most of its food in respiration in its mitochondria, so only about a tenth passes on.'}];
+$('#quiz').innerHTML=Q.map((_,i)=>`<div id="qq${i}"></div>`).join('');
+Q.forEach((q,i)=>oneQ($('#qq'+i),q,'Q'+i,()=>{if(Q.every((_,j)=>S.quiz['Q'+j]!==undefined))done('s8')}));
+
+// results
+function results(){const stops=CORE.filter(id=>S.done[id]).length,NQ=Q.length,NS=CORE.length;const qd=Q.filter((_,i)=>S.quiz['Q'+i]!==undefined).length;const qs=Q.filter((_,i)=>S.quiz['Q'+i]===1).length;
+const eff=Math.round(10*(0.6*(stops/NS)+0.15*(qd/NQ)+0.25*(qs/NQ)));
+$('#rStops').textContent=stops+'/'+NS;$('#rQuiz').textContent=qs+'/'+NQ;$('#rEff').textContent=eff+'/10';
+const miss=SECS.slice(0,10).filter(id=>!S.done[id]).map(id=>document.getElementById(id).dataset.name);$('#rMissing').textContent=miss.length?'Still to finish: '+miss.join(', ')+'.':'Everything is finished. Well done!';
+if(miss.length===0)S.done.s9=1;
+$('#resTxt').value=`Level 1 HSB · How a cell stays alive (with food chains)\nName: ${$('#nm').value||'(not given)'}\nClass: ${$('#cl').value||'(not given)'}\nStops completed: ${stops}/${NS}\nQuiz first tries: ${qs}/${NQ} (answered ${qd}/${NQ})\nFirst-try links: ${S.links??'-'}/4 · sorting: ${S.sort??'-'}/7 · explanation: ${S.order??'-'}/4 · food chain labels: ${S.roles??'-'}/4\nEffort mark: ${eff}/10\nTime: ${new Date().toLocaleString()}`}
+$('#copyRes').addEventListener('click',async()=>{results();if(!$('#nm').value||!$('#cl').value){$('#copyMsg').textContent='Type your name and choose your class at the top first.';$('#nm').scrollIntoView({behavior:'smooth'});return}
+try{await navigator.clipboard.writeText($('#resTxt').value);$('#copyMsg').textContent='Copied. Paste it into your Caribucate message to Mr. Legall.'}catch(e){$('#resTxt').select();$('#copyMsg').textContent='Press and hold the box below, choose Select all, then Copy.'}});
+
+// restore
+document.querySelectorAll('[data-done]').forEach(b=>{if(S.done[b.dataset.done])b.textContent='Done ✓'});
+Object.keys(S.seen).length&&($('#seenN').textContent=Object.keys(S.seen).length);
+nav();results();
+}
+</script>
+</body>
+</html>
